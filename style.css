@@ -1,0 +1,105 @@
+:root {
+  --red: #ff4a2e;        /* the one red, used everywhere; pair with black text on buttons */
+  --red-hover: #ff7059;
+  --ink: #f4f1ee;
+  --muted: #b5aeaa;
+  --panel: #121010;
+  --head: "Average Sans", sans-serif;
+  --body: "Archivo Black", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: #000; color: var(--ink); font: 1.125rem/1.6 var(--head); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 3px #000; }
+#projects:focus, #viewer-title:focus { outline: none; box-shadow: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; top: -100px; left: 12px; z-index: 20; padding: 10px 16px; background: #fff; color: #000; }
+.skip:focus { top: 12px; }
+
+.site-header { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding: 14px 20px; background: rgba(0, 0, 0, .86); }
+.name { font: 1.35rem/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--red); }
+nav { display: flex; gap: 22px; }
+nav a { padding: 6px 0; text-decoration: none; border-bottom: 2px solid transparent; }
+nav a:hover { border-color: var(--red); }
+
+.hero { min-height: 88svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 24px; padding: 120px 20px 56px; background: linear-gradient(to top, #000 8%, rgba(0, 0, 0, .8) 34%, rgba(0, 0, 0, 0) 68%), url(img/hero.webp) center 22% / cover; }
+h1 { margin: 0; font: 400 clamp(2.4rem, 7vw, 5.5rem)/.95 var(--head); text-transform: uppercase; }
+h1 strong { display: block; font-weight: 400; font-size: 1.45em; }
+.button { display: inline-block; padding: 12px 22px; background: var(--red); color: #000; font: 1rem/1.4 var(--body); text-decoration: none; }
+.button:hover { background: var(--red-hover); }
+
+section { padding: 72px 20px; }
+section h2 { margin: 0 0 28px; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1.1 var(--head); text-transform: uppercase; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 44%), 1fr)); gap: 28px 8px; }
+.film a { display: block; text-decoration: none; }
+.poster { display: block; position: relative; aspect-ratio: 2 / 3; overflow: hidden; background: var(--panel); transition: opacity .5s; }
+.poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s ease-out; }
+.film-title { display: block; padding: 10px 4px 0; text-transform: uppercase; line-height: 1.25; transition: color .3s; }
+.film-title::after { content: ""; display: block; height: 3px; margin-top: 8px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .5s; }
+
+/* Hover and keyboard focus: poster drifts in, the others dim, a red line draws under the title. */
+.film a:focus-visible .poster img { transform: scale(1.06); }
+.film a:focus-visible .film-title { color: var(--red); }
+.film a:focus-visible .film-title::after { transform: scaleX(1); }
+.grid:has(a:focus-visible) .film:not(:has(a:focus-visible)) .poster { opacity: .4; }
+@media (hover: hover) {
+  .film a:hover .poster img { transform: scale(1.06); }
+  .film a:hover .film-title { color: var(--red); }
+  .film a:hover .film-title::after { transform: scaleX(1); }
+  .grid:has(a:hover) .film:not(:has(a:hover, a:focus-visible)) .poster { opacity: .4; }
+  .grid:has(a:hover) .film:has(a:hover) .poster { opacity: 1; }
+}
+.text p { max-width: 62ch; margin: 0 0 20px; }
+.text p strong { font-size: 1.3em; font-weight: 400; }
+#about, #contact { background: var(--panel); }
+.about-body { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; }
+.about-body img { width: min(280px, 70vw); height: auto; }
+.about-body > div { flex: 1 1 300px; }
+#contact { padding-top: 0; }
+.calls { display: flex; flex-wrap: wrap; gap: 12px; }
+.calls span { display: block; font: 1rem var(--head); }
+
+dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: #000; color: var(--ink); overflow-y: auto; }
+body:has(dialog[open]) { overflow: hidden; }
+button { font: 1rem/1.2 var(--head); color: var(--ink); background: none; border: 2px solid #6d6562; min-height: 44px; min-width: 44px; padding: 8px 14px; cursor: pointer; }
+button:hover { border-color: var(--red); }
+.viewer-bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; padding: 12px 20px; background: #000; }
+#close { margin-left: auto; background: var(--red); border-color: var(--red); color: #000; }
+.viewer-body { display: grid; gap: 32px; padding: 8px 20px 40px; max-width: 1500px; margin: 0 auto; }
+.media { min-width: 0; }
+.stage { position: relative; aspect-ratio: 16 / 9; background: var(--panel); overflow: hidden; }
+.stage > img, .stage iframe { width: 100%; height: 100%; border: 0; object-fit: contain; }
+#trailer { margin: 0 0 24px; padding: 12px 20px; background: var(--red); border-color: var(--red); color: #000; font-family: var(--body); }
+#trailer:hover, #close:hover { background: var(--red-hover); border-color: var(--red-hover); }
+.controls { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+.controls p { margin: 0; color: var(--muted); }
+.thumbs { list-style: none; margin: 0; padding: 4px; display: flex; gap: 8px; overflow-x: auto; }
+.thumbs button { display: block; position: relative; width: 104px; aspect-ratio: 16 / 9; padding: 0; border: 3px solid transparent; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; opacity: .6; }
+.thumbs button[aria-current] { border-color: var(--red); }
+.thumbs button[aria-current] img, .thumbs button:hover img { opacity: 1; }
+.info h2 { margin: 0 0 20px; font: 400 clamp(1.9rem, 3.4vw, 3rem)/1.05 var(--head); text-transform: uppercase; }
+dl { margin: 0; }
+dt { color: var(--red); }
+dd { margin: 0 0 18px; font-size: 1.2rem; line-height: 1.45; }
+dd ul { list-style: none; margin: 0; padding: 0; }
+
+@media (min-width: 1000px) {
+  .site-header, .hero, section { padding-left: 40px; padding-right: 40px; }
+  .hero { justify-content: center; align-items: flex-end; background: linear-gradient(to left, rgba(0, 0, 0, .8) 25%, rgba(0, 0, 0, 0) 60%), url(img/hero.webp) center 22% / cover; }
+  .hero > * { width: min(38vw, 560px); }
+  .hero .button { width: auto; margin-right: calc(min(38vw, 560px) - 166px); }
+  h1 { font-size: min(5.2vw, 5rem); }
+  .viewer-bar, .viewer-body { padding-left: 40px; padding-right: 40px; }
+  .viewer-body { grid-template-columns: minmax(0, 1fr) 280px; }
+  .stage { aspect-ratio: auto; height: min(calc((100vw - 392px) * .5625), calc(100svh - 240px)); min-height: 300px; }
+}
+@media (max-width: 480px) { .lbl { font-size: 0; } #prev-film .lbl::after { content: "Prev"; font-size: 1rem; } #next-film .lbl::after { content: "Next"; font-size: 1rem; } }
+/* For people who turn on "reduce motion": keep the gentle fades, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .film a:hover .poster img, .film a:focus-visible .poster img { transform: none; }
+  .film-title::after { transition: none; }
+}
