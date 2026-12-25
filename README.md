@@ -82,7 +82,7 @@ Edit `--red` and `--red-hover` at the top of `style.css`. Button text is black, 
 |---|---|
 | Stills | 1920 px wide, height to suit the film's shape |
 | Posters | 800 × 1200 px |
-| Hero (`hero.webp`) | 2400 px wide |
+| Hero (`hero-crossed.webp`) | 1400 × 1400 px, on a pure black background |
 
 - Use 8 to 12 stills per film.
 - Export as sRGB, WebP, quality about 80. The ppi/dpi setting makes no difference on the web.
