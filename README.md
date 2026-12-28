@@ -11,6 +11,8 @@ It is plain HTML, CSS and JavaScript. There is no WordPress, database, plugins o
 | File | What it holds |
 |---|---|
 | `index.html` | All the text: films, credits, About, Contact |
+| `404.html` | The "Scene Missing" page, shown when an address does not exist |
+| `.htaccess` | Tells the server to use `404.html`. Hidden on a Mac: press Cmd+Shift+. in Finder to see it |
 | `style.css` | Colors, fonts and layout |
 | `script.js` | The pop-up, stills slider and trailer player |
 | `img/` | All images, in WebP format |
@@ -133,13 +135,13 @@ The mockup had no automated accessibility errors (axe) when last tested. Automat
 
 - [ ] Take a full backup of the WordPress files and database, and keep a copy off the server
 - [ ] Redirect the old film page addresses to the new ones
-- [ ] Add a 404 page
-- [ ] Upload `index.html`, `style.css`, `script.js` and `img/`
-- [ ] Check that WordPress's old `index.php` and `.htaccess` do not take over from the new page
+- [ ] Upload `index.html`, `404.html`, `.htaccess`, `style.css`, `script.js` and `img/`
+- [ ] Check that WordPress's old `index.php` does not take over from the new page. Our `.htaccess` replaces WordPress's, so look in the old one for anything still needed first
 
 **After it is live**
 
 - [ ] Open every film and play every trailer
+- [ ] Visit a made-up address, such as `/nothing-here`, and check that the 404 page shows
 - [ ] Test on a phone, including both call buttons
 - [ ] Check that both freddywaff.com and fredrickwaff.com reach the new site over https
 

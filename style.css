@@ -33,6 +33,11 @@ h1 strong { display: block; font-weight: 700; font-size: 1.45em; }
 .button { display: inline-block; padding: 12px 22px; background: var(--red); color: #000; font: 1rem/1.4 var(--body); text-decoration: none; }
 .button:hover { background: var(--red-hover); }
 
+/* 404.html */
+.missing { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; padding: 120px 20px 56px; }
+.missing > p { margin: 0; }
+.missing:focus { outline: none; box-shadow: none; }
+
 section { padding: 72px 20px; }
 section h2 { margin: 0 0 28px; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1.1 var(--head); text-transform: uppercase; }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 44%), 1fr)); gap: 28px 8px; }
@@ -91,7 +96,7 @@ dd { margin: 0 0 18px; font-size: 1.2rem; line-height: 1.45; }
 dd ul { list-style: none; margin: 0; padding: 0; }
 
 @media (min-width: 1000px) {
-  .site-header, .hero, section { padding-left: 40px; padding-right: 40px; }
+  .site-header, .hero, .missing, section { padding-left: 40px; padding-right: 40px; }
   .hero { justify-content: center; --art: min(50vw, 88svh - 72px, 1100px); padding-top: 120px; background-position: right 6vw top calc(50% + 36px); }
   .hero > * { width: min(38vw, 560px); }
   .hero .button { width: auto; }
