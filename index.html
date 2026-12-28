@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Average+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Average+Sans&family=Jost:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="img/favicon-27.png">
 </head>
@@ -27,12 +27,21 @@
     <section class="hero">
       <p class="coming"><span>Coming 2027</span> <strong>Crossed</strong></p>
       <h1><span class="sr-only">Freddy Waff, </span>Production <strong>Designer</strong></h1>
-      <a class="button" href="#projects">View projects</a>
+      <a class="button" href="#projects">View Projects</a>
     </section>
 
     <section id="projects" tabindex="-1" aria-labelledby="projects-h">
       <h2 id="projects-h">Projects</h2>
       <ul class="grid">
+        <li class="film" id="the-get-out" data-slug="the-get-out" data-yt="oB6HNuKxLmo" data-stills="10">
+          <a href="#the-get-out" aria-haspopup="dialog">
+            <span class="poster"><img src="img/the-get-out-poster.webp" alt="" width="600" height="900" loading="lazy"></span>
+            <span class="film-title">The Get Out</span>
+          </a>
+          <div class="credits" hidden>
+            <dl><dt>Director</dt><dd>Derrick Borte</dd><dt>Writers</dt><dd>Derrick Borte &amp; Daniel Forte</dd><dt>Cast</dt><dd><ul><li>Russell Crowe</li><li>Luke Evans</li><li>Teresa Palmer</li><li>Danny Zovatto</li><li>Josh McConville</li><li>Nina Dobrev</li><li>Aaron Paul</li></ul></dd></dl>
+          </div>
+        </li>
         <li class="film" id="one-fast-move" data-slug="one-fast-move" data-yt="vGpbT392Itg" data-stills="8">
           <a href="#one-fast-move" aria-haspopup="dialog">
             <span class="poster"><img src="img/one-fast-move-poster.webp" alt="" width="600" height="900" loading="lazy"></span>
@@ -204,7 +213,7 @@
         <img src="img/freddy-v27.webp" alt="Freddy Waff stands in a set looking at possibilities." width="640" height="639" loading="lazy">
         <div>
           <p>Freddy Waff (Production Designer) has numerous art department credits on major features, including David Fincher’s The Killer, Francis Ford Coppola’s Megalopolis, The Social Network, Drive, The Curious Case of Benjamin Button, Project X, Terminator: Salvation, Yes Man, and Zodiac.</p>
-          <a class="button" href="https://www.imdb.com/name/nm0905654/" target="_blank" rel="noopener">View IMDb profile<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="button" href="https://www.imdb.com/name/nm0905654/" target="_blank" rel="noopener">View IMDb Profile<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </div>
     </section>
@@ -213,16 +222,16 @@
       <h2 id="contact-h">Contact</h2>
       <p><strong>Craig Bernstein</strong><br>Paradigm Talent Agency<br>700 N San Vicente Blvd, 8th Floor, Suite G820<br>West Hollywood, CA 90069</p>
       <p class="calls">
-        <a class="button" href="tel:+13102882030,8030">Call office <span>310.288.2030 ext 8030</span></a>
-        <a class="button" href="tel:+13104032490">Call cell <span>310.403.2490</span></a>
+        <a class="button" href="tel:+13102882030,8030">Call Office <span>310.288.2030 ext 8030</span></a>
+        <a class="button" href="tel:+13104032490">Call Cell <span>310.403.2490</span></a>
       </p>
     </section>
   </main>
 
   <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar">
-      <button type="button" id="prev-film"><span aria-hidden="true">&larr;</span> <span class="lbl">Previous film</span></button>
-      <button type="button" id="next-film"><span class="lbl">Next film</span> <span aria-hidden="true">&rarr;</span></button>
+      <button type="button" id="prev-film"><span aria-hidden="true">&larr;</span> <span class="lbl">Previous Film</span></button>
+      <button type="button" id="next-film"><span class="lbl">Next Film</span> <span aria-hidden="true">&rarr;</span></button>
       <button type="button" id="close">Close <span aria-hidden="true">&times;</span></button>
     </div>
     <div class="viewer-body">
