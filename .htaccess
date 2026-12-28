@@ -5,19 +5,17 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 
+# freddywaff.com and fredrickwaff.com both show the site. Visitors stay on the name they used.
+
 # Leave this folder alone: it is used to renew the https certificates.
 RewriteRule ^\.well-known/ - [L]
 
 # Old WordPress film pages: open the same film on the new site.
-RewriteRule ^(one-fast-move|the-other-zoey|mending-the-line|south-of-heaven|unhinged|killerman|strangers|point-blank|bone-tomahawk|jobs|brawl-in-cell-block-99|return-to-sender|burying-the-ex|zombeavers|supercon|dude|the-last-summer|evidence)(/.*)?$ https://www.fredrickwaff.com/#$1 [R=301,L,NE,QSD]
-RewriteRule ^photo-the-other-zoey/?$ https://www.fredrickwaff.com/#the-other-zoey [R=301,L,NE,QSD]
-RewriteRule ^south-oh-poster/?$ https://www.fredrickwaff.com/#south-of-heaven [R=301,L,NE,QSD]
+RewriteRule ^(one-fast-move|the-other-zoey|mending-the-line|south-of-heaven|unhinged|killerman|strangers|point-blank|bone-tomahawk|jobs|brawl-in-cell-block-99|return-to-sender|burying-the-ex|zombeavers|supercon|dude|the-last-summer|evidence)(/.*)?$ /#$1 [R=301,L,NE,QSD]
+RewriteRule ^photo-the-other-zoey/?$ /#the-other-zoey [R=301,L,NE,QSD]
+RewriteRule ^south-oh-poster/?$ /#south-of-heaven [R=301,L,NE,QSD]
 
 # Other old WordPress pages.
-RewriteRule ^about-me/?$ https://www.fredrickwaff.com/#about [R=301,L,NE,QSD]
-RewriteRule ^contact-me/?$ https://www.fredrickwaff.com/#contact [R=301,L,NE,QSD]
-RewriteRule ^(category|type|page)/ https://www.fredrickwaff.com/#projects [R=301,L,NE,QSD]
-
-# Send freddywaff.com to the main address, www.fredrickwaff.com.
-RewriteCond %{HTTP_HOST} ^(www\.)?freddywaff\.com$ [NC]
-RewriteRule ^ https://www.fredrickwaff.com%{REQUEST_URI} [R=301,L]
+RewriteRule ^about-me/?$ /#about [R=301,L,NE,QSD]
+RewriteRule ^contact-me/?$ /#contact [R=301,L,NE,QSD]
+RewriteRule ^(category|type|page)/ /#projects [R=301,L,NE,QSD]

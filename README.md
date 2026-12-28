@@ -12,7 +12,7 @@ It is plain HTML, CSS and JavaScript. There is no WordPress, database, plugins o
 |---|---|
 | `index.html` | All the text: films, credits, About, Contact |
 | `404.html` | The "Scene Missing" page, shown when an address does not exist |
-| `.htaccess` | Server settings: the 404 page, and redirects from freddywaff.com and the old film pages. Hidden on a Mac: press Cmd+Shift+. in Finder to see it |
+| `.htaccess` | Server settings: the 404 page, and redirects from the old film pages. Hidden on a Mac: press Cmd+Shift+. in Finder to see it |
 | `style.css` | Colors, fonts and layout |
 | `script.js` | The pop-up, stills slider and trailer player |
 | `img/` | All images, in WebP format, except the site icon (PNG) and social preview (JPG) |
@@ -135,7 +135,7 @@ The mockup had no automated accessibility errors (axe) when last tested. Automat
 **On the server**
 
 - [ ] Take a full backup of the WordPress files and database, and keep a copy off the server
-- [ ] Check the redirects in `.htaccess`: `/unhinged/` should open *Unhinged*, and freddywaff.com should go to www.fredrickwaff.com
+- [ ] Check the redirects in `.htaccess`: `/unhinged/` should open *Unhinged*. Both freddywaff.com and fredrickwaff.com show the site, and visitors stay on the name they used
 - [ ] Upload `index.html`, `404.html`, `.htaccess`, `style.css`, `script.js` and `img/`
 - [ ] Check that WordPress's old `index.php` does not take over from the new page. Our `.htaccess` replaces WordPress's, so look in the old one for anything still needed first
 
