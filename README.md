@@ -56,11 +56,11 @@ Find the film's title in `index.html`. Its credits are just below, inside `<div 
    - `data-yt`: the YouTube video ID, the part after `v=` in the video's address
    - `data-stills`: the number of stills
 
-Every film needs a trailer ID. The Play trailer button always shows.
+Every film needs a trailer ID. The Play Trailer button always shows.
 
 ### Reorder or remove a film
 
-Move or delete its whole `<li class="film">…</li>` block. The page order also sets the Previous film / Next film order.
+Move or delete its whole `<li class="film">…</li>` block. The page order also sets the Previous Film / Next Film order.
 
 ### Change the stills
 
@@ -101,7 +101,7 @@ For smaller originals, leave out `-resize 1920 0`.
 
 - **Direct links:** add `#` and the slug to the site address to open a film, for example `/#unhinged`. Changing a slug breaks links already shared.
 - **Trailers:** they play inside the page, and YouTube is only contacted after someone presses Play. Captions start off, and the player's CC button turns them on when the video has them. When a trailer ends, the stills return.
-- **Outside services:** YouTube (trailers) and Google Fonts (Archivo Black and Average Sans).
+- **Outside services:** YouTube (trailers) and Google Fonts (Archivo Black, Average Sans and Jost).
 
 ## Accessibility
 
