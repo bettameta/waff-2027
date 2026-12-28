@@ -12,10 +12,10 @@ It is plain HTML, CSS and JavaScript. There is no WordPress, database, plugins o
 |---|---|
 | `index.html` | All the text: films, credits, About, Contact |
 | `404.html` | The "Scene Missing" page, shown when an address does not exist |
-| `.htaccess` | Tells the server to use `404.html`. Hidden on a Mac: press Cmd+Shift+. in Finder to see it |
+| `.htaccess` | Server settings: the 404 page, and redirects from freddywaff.com and the old film pages. Hidden on a Mac: press Cmd+Shift+. in Finder to see it |
 | `style.css` | Colors, fonts and layout |
 | `script.js` | The pop-up, stills slider and trailer player |
-| `img/` | All images, in WebP format |
+| `img/` | All images, in WebP format, except the site icon (PNG) and social preview (JPG) |
 | `README.md` | These notes. Do not upload to the live site |
 
 ## Preview on your computer
@@ -85,6 +85,7 @@ Edit `--red` and `--red-hover` at the top of `style.css`. Button text is black, 
 | Stills | 1920 px wide, height to suit the film's shape |
 | Posters | 800 × 1200 px |
 | Hero (`hero-crossed.webp`) | 1400 × 1400 px, on a pure black background |
+| Social preview (`social-preview.jpg`) | 1200 × 630 px, JPG |
 
 - Use 8 to 12 stills per film.
 - Export as sRGB, WebP, quality about 80. The ppi/dpi setting makes no difference on the web.
@@ -127,14 +128,14 @@ The mockup had no automated accessibility errors (axe) when last tested. Automat
 
 **In `index.html`**
 
-- [ ] Remove "(mockup)" from the `<title>`
-- [ ] Remove `<meta name="robots" content="noindex">`, or search engines will not list the site
-- [ ] Add a page description, social preview image and site icon
+- [x] Remove "(mockup)" from the `<title>`
+- [x] Remove `<meta name="robots" content="noindex">`, or search engines will not list the site
+- [x] Add a page description, social preview image and site icon
 
 **On the server**
 
 - [ ] Take a full backup of the WordPress files and database, and keep a copy off the server
-- [ ] Redirect the old film page addresses to the new ones
+- [ ] Check the redirects in `.htaccess`: `/unhinged/` should open *Unhinged*, and freddywaff.com should go to www.fredrickwaff.com
 - [ ] Upload `index.html`, `404.html`, `.htaccess`, `style.css`, `script.js` and `img/`
 - [ ] Check that WordPress's old `index.php` does not take over from the new page. Our `.htaccess` replaces WordPress's, so look in the old one for anything still needed first
 
@@ -142,6 +143,7 @@ The mockup had no automated accessibility errors (axe) when last tested. Automat
 
 - [ ] Open every film and play every trailer
 - [ ] Visit a made-up address, such as `/nothing-here`, and check that the 404 page shows
+- [ ] Text the link to yourself and check that the preview image shows
 - [ ] Test on a phone, including both call buttons
 - [ ] Check that both freddywaff.com and fredrickwaff.com reach the new site over https
 
