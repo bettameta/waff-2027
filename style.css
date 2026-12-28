@@ -25,9 +25,9 @@ nav a { padding: 6px 0; text-decoration: none; border-bottom: 2px solid transpar
 nav a:hover { border-color: var(--red); }
 
 .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; --art: max(220px, min(100vw, 560px, 50svh)); padding: calc(var(--art) + 116px) 20px 56px; background: #000 url(img/hero-crossed.webp) center 100px / var(--art) no-repeat; } /* --art is the size of the square hero image */
-h1 { margin: 0; font: 400 clamp(2.4rem, 7vw, 5.5rem)/.95 var(--head); text-transform: uppercase; }
-h1 strong { display: block; font-weight: 400; font-size: 1.45em; }
-.coming { margin: 0; padding-left: 16px; border-left: 4px solid var(--red); line-height: 1.3; }
+h1 { margin: 0; font: 700 clamp(2rem, 5.6vw, 4rem)/.98 "Jost", var(--head); text-transform: uppercase; }
+h1 strong { display: block; font-weight: 700; font-size: 1.45em; }
+.coming { margin: 0 0 20px; padding-left: 16px; border-left: 4px solid var(--red); line-height: 1.3; }
 .coming span { display: block; color: var(--red); text-transform: uppercase; letter-spacing: .16em; }
 .coming strong { display: block; font-weight: 400; font-size: 1.5rem; text-transform: uppercase; }
 .button { display: inline-block; padding: 12px 22px; background: var(--red); color: #000; font: 1rem/1.4 var(--body); text-decoration: none; }
@@ -94,12 +94,12 @@ dd ul { list-style: none; margin: 0; padding: 0; }
   .hero { justify-content: center; --art: min(50vw, 88svh - 72px, 1100px); padding-top: 120px; background-position: right 6vw top calc(50% + 36px); }
   .hero > * { width: min(38vw, 560px); }
   .hero .button { width: auto; }
-  h1 { font-size: min(5.2vw, 5rem); }
+  h1 { font-size: min(4.1vw, 4rem); }
   .viewer-bar, .viewer-body { padding-left: 40px; padding-right: 40px; }
   .viewer-body { grid-template-columns: minmax(0, 1fr) 280px; }
   .stage { aspect-ratio: auto; height: min(calc((100vw - 392px) * .5625), calc(100svh - 240px)); min-height: 300px; }
 }
-@media (max-width: 480px) { .lbl { font-size: 0; } #prev-film .lbl::after { content: "Prev"; font-size: 1rem; } #next-film .lbl::after { content: "Next"; font-size: 1rem; } }
+@media (max-width: 480px) { .viewer-bar button { padding: 8px; white-space: nowrap; } .lbl { font-size: 0; } #prev-film .lbl::after { content: "Prev"; font-size: 1rem; } #next-film .lbl::after { content: "Next"; font-size: 1rem; } }
 /* For people who turn on "reduce motion": keep the gentle fades, drop the movement. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

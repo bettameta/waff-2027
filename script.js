@@ -17,8 +17,8 @@ function stopTrailer() {
 
 function setTrailerButton(playing) {
   $('trailer').innerHTML = playing
-    ? '<span aria-hidden="true">&larr;</span> Back to stills'
-    : '<span aria-hidden="true">&#9654;</span>&nbsp; Play trailer';
+    ? '<span aria-hidden="true">&larr;</span> Back to Stills'
+    : '<span aria-hidden="true">&#9654;</span>&nbsp; Play Trailer';
 }
 
 // Slides are numbered from 1 to match the image file names.
